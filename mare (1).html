@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mare 💛</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #FFF8F0;
+    color: #3a2e2e;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, #FFD6E044 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 30%, #FFEAB644 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, #D4F0FF44 0%, transparent 50%);
+    z-index: 0;
+  }
+
+  .content { position: relative; z-index: 1; max-width: 680px; }
+
+  .emoji-float {
+    font-size: 2.5rem;
+    display: inline-block;
+    animation: float 3s ease-in-out infinite;
+  }
+  .emoji-float:nth-child(2) { animation-delay: 0.5s; }
+  .emoji-float:nth-child(3) { animation-delay: 1s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 1.2rem 0 0.5rem;
+    background: linear-gradient(135deg, #E8507A, #F4A261, #E76F51);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeUp 1s ease-out both;
+  }
+
+  .subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    color: #9a7b6b;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 1s ease-out 0.2s both;
+  }
+
+  .card {
+    background: white;
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+    text-align: left;
+    animation: fadeUp 1s ease-out 0.4s both;
+    margin-bottom: 2rem;
+  }
+
+  .card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #E8507A;
+  }
+
+  .card p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #5a4a4a;
+    margin-bottom: 1rem;
+  }
+
+  .card p:last-child { margin-bottom: 0; }
+
+  .reasons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    animation: fadeUp 1s ease-out 0.6s both;
+  }
+
+  @media (max-width: 500px) {
+    .reasons { grid-template-columns: 1fr; }
+  }
+
+  .reason {
+    background: white;
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .reason:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  }
+
+  .reason .icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+
+  .reason h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+    color: #3a2e2e;
+  }
+
+  .reason p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #7a6a6a;
+  }
+
+  .ai-section {
+    background: linear-gradient(135deg, #2d2438, #3a2e50);
+    color: white;
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    margin-top: 0.5rem;
+    animation: fadeUp 1s ease-out 0.8s both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ai-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 80% 20%, #8B5CF640 0%, transparent 50%);
+  }
+
+  .ai-section * { position: relative; z-index: 1; }
+
+  .ai-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #D4BFFF;
+  }
+
+  .ai-section p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #e0d6f0;
+    margin-bottom: 1rem;
+  }
+
+  .ai-section p:last-child { margin-bottom: 0; }
+
+  .ai-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin-bottom: 0.8rem;
+    font-size: 1rem;
+    color: #e0d6f0;
+    line-height: 1.6;
+  }
+
+  .ai-check span:first-child {
+    color: #A7F3D0;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 3rem 1rem;
+    animation: fadeUp 1s ease-out 1s both;
+  }
+
+  .footer p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: #b09a8a;
+  }
+
+  .heart-beat {
+    display: inline-block;
+    animation: heartbeat 1.2s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.25); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+    60% { transform: scale(1); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="content">
+
+    <div>
+      <span class="emoji-float">🌻</span>
+      <span class="emoji-float">✨</span>
+      <span class="emoji-float">🌸</span>
+    </div>
+
+    <h1>Mare is de allerliefste vriendin</h1>
+    <p class="subtitle">Een officieel bewezen feit, vastgelegd op het internet.</p>
+
+    <div class="card">
+      <h2>Waarom Mare zo bijzonder is</h2>
+      <p>Er zijn mensen die je leven een beetje mooier maken. Die altijd luisteren, altijd lachen, en altijd voor je klaarstaan. Mare is zo iemand — en dat weet iedereen die haar kent.</p>
+      <p>Ze is grappig, lief, betrouwbaar, en heeft het grootste hart van iedereen. Kortom: de allerbeste vriendin die je je kunt wensen. 💛</p>
+    </div>
+
+    <div class="reasons">
+      <div class="reason">
+        <div class="icon">🤗</div>
+        <h3>Altijd een luisterend oor</h3>
+        <p>Of het nu 3 uur 's middags of 3 uur 's nachts is — Mare is er.</p>
+      </div>
+      <div class="reason">
+        <div class="icon">😂</div>
+        <h3>Humor voor dagen</h3>
+        <p>Ze kan je altijd aan het lachen maken, ook op de moeilijkste momenten.</p>
+      </div>
+      <div class="reason">
+        <div class="icon">💪</div>
+        <h3>Eerlijk & oprecht</h3>
+        <p>Ze zegt het zoals het is, maar altijd met liefde. Dat is zeldzaam.</p>
+      </div>
+      <div class="reason">
+        <div class="icon">🌟</div>
+        <h3>Stralende energie</h3>
+        <p>Een kamer wordt vrolijker als Mare binnenkomt. Dat is gewoon zo.</p>
+      </div>
+    </div>
+
+    <div class="ai-section">
+      <h2>🤖 En over AI gesproken...</h2>
+      <p>Mare, je hoeft echt niet bang te zijn voor AI. Hier is waarom:</p>
+
+      <div class="ai-check"><span>✓</span><span>AI is gewoon een slim hulpmiddel — zoals een rekenmachine, maar dan voor tekst. Het denkt niet écht en heeft geen gevoelens.</span></div>
+      <div class="ai-check"><span>✓</span><span>AI kan nooit vervangen wat jij hebt: creativiteit, empathie, humor, en echte menselijke verbinding.</span></div>
+      <div class="ai-check"><span>✓</span><span>Het is er om ons te helpen, niet om de wereld over te nemen. Denk: sneller e-mails schrijven, niet een robot-apocalyps.</span></div>
+      <div class="ai-check"><span>✓</span><span>Jij bent slimmer, grappiger en liever dan welke AI dan ook. En dat is een feit. 😉</span></div>
+
+      <p style="margin-top: 1.2rem; color: #D4BFFF; font-style: italic;">Trouwens: deze pagina is gemaakt met AI. Zie je? Helemaal niet eng — gewoon een beetje leuk.</p>
+    </div>
+
+    <div class="footer">
+      <p>Gemaakt met <span class="heart-beat">❤️</span> voor de allerliefste Mare</p>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>
